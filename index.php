@@ -1,6 +1,7 @@
 
 <?php
 
+require_once __DIR__ . '/session_config.php';
 require_once 'functions.php';
 require_once 'connect.php';
 
@@ -10,6 +11,9 @@ $filter = trim($_GET['filter'] ?? '');
 
 $page = max(1, (int)($_GET['page'] ?? 1));
 $perPage = 10;
+
+// Check if user is logged in
+$isLoggedIn = isset($_SESSION['user_id']);
 
 // Build search conditions
 $where = [];
@@ -115,7 +119,18 @@ $totalWeeks = getTotalWeeks($courses);
         <a href="#courses">Courses</a>
         <a href="#resources">Resources</a>
         <a href="#media">Media</a>
-        <a href="add.php">Add Course</a>
+
+        <?php if ($isLoggedIn): ?>
+
+            <a href="add.php">Add Course</a>
+            <a href="logout.php">Logout</a>
+
+        <?php else: ?>
+
+            <a href="login.php">Login</a>
+            <a href="register.php">Register</a>
+
+        <?php endif; ?>
     </nav>
 
     <main id="home">
@@ -191,9 +206,13 @@ $totalWeeks = getTotalWeeks($courses);
 
                         <p><?php echo htmlspecialchars(formatDuration((int)$course['category']['Length'])); ?></p>
 
-                        <a href="edit.php?id=<?php echo (int)$course['id']; ?>">Edit</a>
+                        <?php if ($isLoggedIn): ?>
 
-                        <a href="delete.php?id=<?php echo (int)$course['id']; ?>">Delete</a>
+                            <a href="edit.php?id=<?php echo (int)$course['id']; ?>">Edit</a>
+
+                            <a href="delete.php?id=<?php echo (int)$course['id']; ?>">Delete</a>
+
+                        <?php endif; ?>
 
                     </article>
 

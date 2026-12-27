@@ -1,6 +1,6 @@
-
 <?php
 
+require __DIR__ . '/auth_check.php';
 require __DIR__ . '/connect.php';
 
 $id = filter_var($_GET['id'] ?? $_POST['id'] ?? null, FILTER_VALIDATE_INT);
@@ -74,6 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <nav>
     <a href="index.php">Home</a>
     <a href="add.php">Add Course</a>
+    <a href="logout.php">Logout</a>
 </nav>
 
 <main>
